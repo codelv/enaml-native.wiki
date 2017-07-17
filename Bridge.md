@@ -11,7 +11,7 @@ The bridge is implemented in two files:
 
 ### Usage
 
-In python, define a subclass of `JavaBridgeObject` in python, and declare the JavaMethods, JavaFields, and JavaCallbacks you need. For example:
+In python, define a subclass of `JavaBridgeObject` and declare the JavaMethods, JavaFields, and JavaCallbacks you need. For example:
 
 __Example 1 - Defining Java objects using the bridge__
 ```python
