@@ -3,6 +3,8 @@
 Documentation for enaml-native. 
 
 
+***
+
 
 
 ## Bridge - (Java - Python) 
@@ -165,22 +167,57 @@ _Note: This API may change in the future._
 
 With `JavaMethod` returns values, as in the above example, the `TabLayout.newTab` method returns a newly created tab (Tabs have no public constructors).  This value is returned `asynchronously`, what you actually get a is a `Future` object that will complete when the value is returned from Java. To do something when it is complete you have to add a callback on the future when it is done. You can have the app instance do this for you, by calling `app.add_done_callback(future,callback)`. Or you can decorate your function (ex. `@inlineCallbacks` with twisted) and use the `yield` statement.
 
+__Example 9 - Creating references__
+```python
+
+def on_new_tab(self, tab, page):
+   tab = Tab(__id__=tab)
+   d = page
+   if d.title:
+       tab.setText(d.title)
+
+```
+As mentioned earlier, primitive data types (those that can be packed with msgpack) such as int, boolean, long, string, etc.. are sent directly in callbacks and results. Objects, such as view or references (the Tab in the example above) are passed via a `reference`. The reference is simply an integer that can be _casted_ to the object in python by passing the `__id__` keyword argument when constructing a `JavaBridgeObject`. Once this is done, all of the method calls on that object will properly be sent to the correct object as if it were created in python.
+
+That's about it. There's plenty of examples in the `enamlnative.android` package of how to use the bridge for you to look at. Feel free to create an issue with questions.
 
 
-That's about it. There's plenty of examples in the `enamlnative.android` package of how to use the bridge for you to look at.
+***
 
 
+### Details
 
+The bridge works by serializing every creation, method call, and deletion, into a msgpack message which java then handles using reflection (currently).  You can set `app.debug = True` to see all the messages being sent back and forth.  
 
+__Example 1 - Bridge serialization__
+```
+07-17 17:27:19.047 11491-11522/com.frmdstryr.enamlnative.demo I/pybridge: ======== Py --> Java ======
+07-17 17:27:19.048 11491-11522/com.frmdstryr.enamlnative.demo I/pybridge: ('c', (1, u'android.widget.LinearLayout', [('android.content.Context', ExtType(code=1, data='\xff'))]))
+07-17 17:27:19.048 11491-11522/com.frmdstryr.enamlnative.demo I/pybridge: ('m', (1, 0, 'setOrientation', [('int', 1)]))
+07-17 17:27:19.048 11491-11522/com.frmdstryr.enamlnative.demo I/pybridge: ('c', (2, u'android.support.v7.widget.Toolbar', [('android.content.Context', ExtType(code=1, data='\xff'))]))
+07-17 17:27:19.048 11491-11522/com.frmdstryr.enamlnative.demo I/pybridge: ('m', (2, 0, 'setBackgroundColor', [('android.graphics.Color', u'#004981')]))
+07-17 17:27:19.048 11491-11522/com.frmdstryr.enamlnative.demo I/pybridge: ('m', (2, 0, 'setTitle', [('java.lang.CharSequence', u'Enaml Native - Intro')]))
+07-17 17:27:19.048 11491-11522/com.frmdstryr.enamlnative.demo I/pybridge: ('m', (2, 0, 'setTitleTextColor', [('android.graphics.Color', u'#FFFFFF')]))
+07-17 17:27:19.048 11491-11522/com.frmdstryr.enamlnative.demo I/pybridge: ('m', (2, 0, 'setSubtitleTextColor', [('android.graphics.Color', u'#EEEEEE')]))
+07-17 17:27:19.048 11491-11522/com.frmdstryr.enamlnative.demo I/pybridge: ('m', (1, 0, 'addView', [('android.view.View', ExtType(code=1, data='\x02'))]))
+```
 
+The above is a small section of the log from the demo app. 
 
-Return types
+The message format depends on the command, the basic format is :
 
+```python
+[
+ ('<command>',(<args...>)),
+ ('<command 2>',(<args 2...>)),
+ #: etc...
+]
+```
 
-1. Java object creation
-2. Java object modification (setting and getting methods and fields)
-3. Java object deletion
-4. 
+These commands then get processed by `processEvents` in `Bridge.java` which maps to either do a creation, update, or deletion of the given object (and a few others). The objects are stored using a given id in a cache and deleted when the python object get's gc'd. This id is passed back as the reference id in callbacks.
+
+That's all for now! Cheers!
+
 
 
 
