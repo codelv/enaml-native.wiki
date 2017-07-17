@@ -2,6 +2,9 @@
 
 The bridge is an async way of communicating between python and java. It's based partially on this talk [Alexander Kotliarskyi - React Native: Under the Hood | YGLF2015](https://youtu.be/hDviGU-57lU).  Using an async bridge keeps the _slowness_ of python and the JNI from blocking the UI. It is essentially a python-java  rpc interface that allows python to create, update, and delete Java objects and listen to events and results those objects create. Instead of using JSON (like react-native) it uses msgpack, since msgpack is [significantly faster](https://gist.github.com/schlamar/3134391) in python.
 
+This uses a different approach than pyjnius which creates all of these fields for you automatically via reflection. The tradeoff here is speed. Even when you cache and recreate `jnius` classes it is still significantly slower in object creation and method calling than the bridge approach used here (we're talking several orders of magnitude slower). The bridge was designed to have as little overhead as possible. All bridge objects are implemented using the `Atom` framework's `Properties` which is implemented in c++ and has minimal memory overhead.
+
+
 The bridge is implemented in two files:
 1. [com.enaml.Bridge](https://github.com/frmdstryr/enaml-native/blob/master/android/app/src/main/java/com/enaml/Bridge.java) in Java
 2. [enamlnative.android.bridge](https://github.com/frmdstryr/enaml-native/blob/master/src/enamlnative/android/bridge.py) in Python 
@@ -170,8 +173,6 @@ def on_new_tab(self, tab, page):
 ```
 As mentioned earlier, primitive data types (those that can be packed with msgpack) such as int, boolean, long, string, etc.. are sent directly in callbacks and results. Objects, such as view or references (the Tab in the example above) are passed via a `reference`. The reference is simply an integer that can be _casted_ to the object in python by passing the `__id__` keyword argument when constructing a `JavaBridgeObject`. Once this is done, all of the method calls on that object will properly be sent to the correct object as if it were created in python.
 
-#### Final comments
-This uses a different approach than pyjnius which creates all of these fields for you automatically via reflection. The tradeoff here is speed. Even when you cache and recreate `jnius` classes it is still significantly slower in object creation and method calling than the bridge approach used here (we're talking several orders of magnitude slower). The bridge was designed to have as little overhead as possible. All bridge objects are implemented using the `Atom` framework's Properties which is implemented in c++.
 
 That's about it. There's plenty of examples in the `enamlnative.android` package of how to use the bridge for you to look at. Feel free to create an issue with questions.
 
