@@ -211,6 +211,28 @@ The message format depends on the command, the basic format is :
 
 These commands then get processed by `processEvents` in `Bridge.java` which maps to either do a creation, update, or deletion of the given object (and a few others). The objects are stored using a given id in a cache and deleted when the python object get's gc'd. This id is passed back as the reference id in callbacks.
 
+### Serialization and conversion
+There's a few things you need to know about how conversion occurs when passing back and forth across the bridge:
+
+1. First, primitives are sent directly, strings, ints, bools, etc.. 
+2. Any JavaBridgeObject is passed using a msgpack extension type and dereferenced by java
+3. Some tricks are used to minimize object creation in python and support things like implementing interfaces
+
+In java, the method invoke commands are mapped to reflection calls that must match a given signature. The unpacker does a few things to make this easy. Look at the `unpackValue` method in `Bridge.java` (it's pretty simple).
+
+1. Passing an `int` for a method argument that is an interface will create a `Proxy` implementation of that interface using the `int` as a reference object to return invocations to. This is how the `JavaCallback` works.
+2. Passing a `JavaBridgeObject` will get mapped to the `object with that id` from the cache. 
+3. Defining a signature that takes the an `android.graphics.Color` and passing a string argument 
+
+```python
+backgroundColor = JavaMethod('android.graphics.Color')
+```
+will get mapped to `backgroundColor(int color)` where the color is created using `Color.parseColor(arg)`.
+
+4. Defining a signature that takes an `android.R` will get parsed as an android resources string and converted as needed. (ex. `@layout/simple_spinner_dropdown_item` is mapped to `R.layout.simple_spinner_dropwdown_item`)
+
+
+
 That's all for now! Cheers!
 
 
