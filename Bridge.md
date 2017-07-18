@@ -173,13 +173,13 @@ def on_new_tab(self, tab, page):
 ```
 As mentioned earlier, primitive data types (those that can be packed with msgpack) such as int, boolean, long, string, etc.. are sent directly in callbacks and results. Objects, such as view or references (the Tab in the example above) are passed via a `reference`. The reference is simply an integer that can be _casted_ to the object in python by passing the `__id__` keyword argument when constructing a `JavaBridgeObject`. Once this is done, all of the method calls on that object will properly be sent to the correct object as if it were created in python.
 
-__Example 10 - Forcing call now__
+__Example 10 - Update now__
 ```python
 
 self.widget.showLoading("Reloading....",now=True)
 
 ```
-If you're about do do something that will take some time (loading a file, etc..) and you want to force the bridge to process events right away you can pass the `now=True` keyword argument during a method call to tell the bridge to flush any pending events before returning.
+If you're about do do something that will take some time (loading a file, etc..) and you want to have the UI display an update before this happens, you can force the bridge to process events right away by passing the `now=True` keyword argument during a method call. This will tell the bridge to send out any pending events before returning.
 
 
 That's about it (for now). There's plenty of examples in the `enamlnative.android` package of how to use the bridge for you to look at. Feel free to create an issue with questions.
