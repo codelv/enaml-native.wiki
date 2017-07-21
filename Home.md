@@ -10,13 +10,13 @@ Use the menu on the right.
 enaml-native uses the same toolchains as kivy, so the same dependencies must be installed. Currently only python 2.7 is supported (same as kivy-ios). 
 
 ### Overview
-1. Install [System](#system-dependencies) dependencies
-2. Install [Python](#python-dependencies) requirements
-3. Install [App](#app-dependencies) SDKs and tools (Android and/or iOS dependencies)
+1. Install the [system](#system-dependencies) dependencies
+2. Install the [python](#python-dependencies) requirements
+3. Install the [app](#app-dependencies) SDKs and tools (Android and/or iOS dependencies)
 4. Install [enaml-native](#enaml-native)
-5. Now [run the demo](#running)
+5. [Run](#running) an enaml-native project
 6. Create a [new project](#creating-a-new-project)
-7. Using the [dev server](#using-dev-server) for live reloading of code
+7. Use the [dev server](#using-dev-server) for live reloading of code
 
 
 Instructions for each are below. Please feel free to suggest changes or ask for help if you run into issues.
