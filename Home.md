@@ -120,7 +120,8 @@ Finally, you can create your own project.
 
 ### Using the dev server
 _Note: This may change in the future_
-enaml-native ships with a dev server for reloading code on the fly without needing to rebuild the app. This is similar to [hot reloading](https://facebook.github.io/react-native/blog/2016/03/24/introducing-hot-reloading.html) in react-native. It saves a lot of time when trying to build a UI as you can quickly try out code. It typically takes about 1-3 seconds for a reload vs about 10-15 for an app build and install, so you save 5x-10x per change (which adds up quickly). 
+
+enaml-native ships with a dev server for reloading code on the fly without needing to rebuild the app. See the demo here [live reloading](https://youtu.be/CbxVc_vNiNk). This is similar to [hot reloading](https://facebook.github.io/react-native/blog/2016/03/24/introducing-hot-reloading.html) in react-native. It saves a lot of time when trying to build a UI as you can quickly try out code. It typically takes about 1-3 seconds for a reload vs about 10-15 for an app build and install, so you save 5x-10x per change (which adds up quickly). 
 
 The dev server watches your source files and notifies the app when they changed. The app then updates the files on the device with the changes, and invokes the reload method and recreates the UI. Currently only the view file is reloaded. Full reloading (anything except native libraries) will be added sometime in the future.  
 
@@ -136,7 +137,7 @@ The dev server watches your source files and notifies the app when they changed.
 
 #### Using
 Make a change to your source code, and wala, the app reloads! 
-See the demo here [live reloading](https://youtu.be/CbxVc_vNiNk)
+
 
 
 
