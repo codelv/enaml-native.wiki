@@ -13,7 +13,8 @@ enaml-native uses the same toolchains as kivy, so the same dependencies must be 
 1. Install [System](#system-dependencies) dependencies
 2. Install [Python](#python-dependencies) requirements
 3. Install [App](#app-dependencies) SDKs and tools (Android and/or iOS dependencies)
-4. Install [enaml-native]
+4. Install [enaml-native](#enaml-native)
+5. Run the demo
 
 Instructions for each are below. Please feel free to suggest changes or ask for help if you run into issues.
 
@@ -94,7 +95,13 @@ To build android apps, the android SDK and crystax NDK must be installed.
 ### enaml-native
 Now finally, we can install enaml-native
 
-1. Clone this repo `git clone https://github.com/frmdstryr/enaml-native`
-2. Try to run the demo `./enaml-native build-python`
-3. Open the android folder in android and press play or run `./enaml-native run-android` 
-4. Oopen the ios/App.xcodeproj with xcode and press play or run `./enaml-native run-ios`
+1. Clone this repo using `git clone https://github.com/frmdstryr/enaml-native`
+
+### Running
+
+#### Demo app
+Start with the demo app included. 
+1. cd to the cloned enaml-native project
+2. Run `./enaml-native build-python`
+3. Now open the `android` folder in android and press play or run `./enaml-native run-android`  or open `App.xcodeproj` under the `ios` folder with xcode and press play or run `./enaml-native run-ios`
+4. Hopefully it works! If not please submit an issue. 
