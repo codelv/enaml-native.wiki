@@ -16,7 +16,7 @@ enaml-native uses the same toolchains as kivy, so the same dependencies must be 
 4. Install [enaml-native](#enaml-native)
 5. Now [run the demo](#running)
 6. Create a [new project](#creating-a-new-project)
-7. Using the [dev server](#using-dev-server)
+7. Using the [dev server](#using-dev-server) for live reloading of code
 
 
 Instructions for each are below. Please feel free to suggest changes or ask for help if you run into issues.
