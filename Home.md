@@ -5,3 +5,96 @@ Documentation for enaml-native.
 Use the menu on the right. 
 
 
+## Getting started
+
+enaml-native uses the same toolchains as kivy, so the same dependencies must be installed. Currently only python 2.7 is supported (same as kivy-ios). 
+
+### Overview
+1. Install [System](#system-dependencies) dependencies
+2. Install [Python](#python-dependencies) requirements
+3. Install [App](#app-dependencies) SDKs and tools (Android and/or iOS dependencies)
+4. Install [enaml-native]
+
+Instructions for each are below. Please feel free to suggest changes or ask for help if you run into issues.
+
+### System dependencies
+
+The toolchain supports ubuntu and osx. Install as necessary for your system.
+
+##### Ubuntu
+Install the following dependencies
+```sh
+#: Install python-for-android dependencies
+#: See https://python-for-android.readthedocs.io/en/latest/quickstart/
+sudo dpkg --add-architecture i386
+sudo apt update
+sudo apt install -y build-essential ccache git zlib1g-dev python2.7 python2.7-dev libncurses5:i386 libstdc++6:i386 zlib1g:i386 unzip ant ccache autoconf libtool
+
+#: Install java
+sudo apt install openjdk-7-jdk
+#: or actual java (preferred)
+#: see http://www.webupd8.org/2012/09/install-oracle-java-8-in-ubuntu-via-ppa.html
+sudo add-apt-repository ppa:webupd8team/java
+sudo apt update
+sudo apt install oracle-java8-installer
+sudo apt install oracle-java8-set-default
+
+```
+
+#### OSX
+Install the following dependencies
+```sh
+#: Install brew see https://brew.sh/
+/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+
+#: Install system dependencies
+brew install python autoconf automake libtool pkg-config
+brew link libtool
+
+```
+
+### Python dependencies
+Now install the python dependencies 
+
+```sh
+
+pip install atom
+pip install appdirs 
+pip install colorama>=0.3.3
+pip install cython
+pip install sh>=1.10,<1.12.5
+pip install jinja2
+pip install six
+
+```
+
+If pip does not work, use `sudo apt install python-pip` on ubuntu or `brew install python` on osx 
+
+### App dependencies
+
+#### Android (Ubuntu or osx)
+To build android apps, the android SDK and crystax NDK must be installed. 
+
+##### Android SDK
+1. Download [android studio](https://developer.android.com/studio/index.html)
+2. Once done, open it and go to `Tools->Android->SDK Manager` from the menu
+3. Under the `SDK Platforms` tab, select `Android 7.1.1` (or latest) 
+4. and under the `SDK Tools` tab, select `Android SDK Build-Tools 26` (or latest), `Android Emulator`, `Android SDK Platform-Tools`, and `Android SDK Tools` (they should be selected by default)
+5. Now click apply and let everything download (takes a LONG time)
+
+##### Crystax NDK
+1. Go to [crystax.net](https://www.crystax.net/) and click on `Downloads`
+2. Download crystax 10.3.2 [for linux](https://www.crystax.net/download/crystax-ndk-10.3.2-linux-x86_64.tar.xz) or [for osx](https://www.crystax.net/download/crystax-ndk-10.3.2-darwin-x86_64.tar.xz)
+3. Once downloaded, extract it to `~/Android/crystax-ndk/` on linux or `~/Library/Android/crystax-ndk/` on osx
+
+#### iOS (OSX only)
+1. Install `xcode` from the App Store
+
+
+### enaml-native
+Now finally, we can install enaml-native
+
+1. Clone this repo `git clone https://github.com/frmdstryr/enaml-native`
+2. Try to run the demo `./enaml-native build-python`
+3. Open the android folder in android and press play or run `./enaml-native run-android` 
+4. Oopen the ios/App.xcodeproj with xcode and press play or run `./enaml-native run-ios`
