@@ -16,6 +16,7 @@ enaml-native uses the same toolchains as kivy, so the same dependencies must be 
 4. Install [enaml-native](#enaml-native)
 5. Now [run the demo](#running)
 6. Create a [new project](#creating-a-new-project)
+7. Using the [dev server](#using-dev-server)
 
 
 Instructions for each are below. Please feel free to suggest changes or ask for help if you run into issues.
@@ -115,3 +116,27 @@ Finally, you can create your own project.
 3. Change to the destination folder
 4. Modify your app code in `src`
 5. Run the project as shown in [running](#running)
+
+
+### Using the dev server
+_Note: This may change in the future_
+enaml-native ships with a dev server for reloading code on the fly without needing to rebuild the app. This is similar to [hot reloading](https://facebook.github.io/react-native/blog/2016/03/24/introducing-hot-reloading.html) in react-native. It saves a lot of time when trying to build a UI as you can quickly try out code. It typically takes about 1-3 seconds for a reload vs about 10-15 for an app build and install, so you save 5x-10x per change (which adds up quickly). 
+
+The dev server watches your source files and notifies the app when they changed. The app then updates the files on the device with the changes, and invokes the reload method and recreates the UI. Currently only the view file is reloaded. Full reloading (anything except native libraries) will be added sometime in the future.  
+
+#### Enabling reloading
+1. Set `app.dev="<dev_server_ip>"` in your `main.py` where `dev_server_ip` is the ip of your computer
+2. Define a `def reload_view(app)` function and set `app.reload_view = reload_view`. This just typically imports your enaml views, reloads them (using pythons `reload` function), and reassigns `app.view` 
+3. Rebuild the app
+4. Make sure your device is on the same LAN network or can access the dev server (you can test it in the browser)
+
+#### Starting the dev server
+1. cd to the project folder
+2. Run `./enaml-native start`
+
+#### Using
+Make a change to your source code, and wala, the app reloads! 
+See the demo here [live reloading](https://youtu.be/CbxVc_vNiNk)
+
+
+
