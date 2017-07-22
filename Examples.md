@@ -11,6 +11,7 @@ enamldef ContentView(LinearLayout):
 
 
 ### Text Input 
+You can observe text input changes by binding to the `text` attribute.
 
 ```python
 from enamlnative.widgets.api import *
@@ -18,6 +19,9 @@ from enamlnative.widgets.api import *
 enamldef ContentView(LinearLayout):
     EditText: et:
        pass
+    EditText: et2:
+       #: Two way binding
+       text := et1.text
     TextView:
         text << "You typed: {}".format(et.text)
 
@@ -33,6 +37,9 @@ from enamlnative.widgets.api import *
 enamldef ContentView(LinearLayout):
     Switch: sw:
        pass
+    CheckBox: cb:
+       #: Two way binding
+       checked := sw.checked
     TextView:
         text << "Switch state: {}".format(sw.checked)
 
@@ -56,8 +63,6 @@ enamldef ContentView(LinearLayout):
 ```
 
 
-
-
 ### Clickable 
 Any `View` can be made clickable by setting `clickable=True` and using the `clicked` event.
 
@@ -71,4 +76,26 @@ enamldef ContentView(LinearLayout):
        clickable = True
        clicked :: self.clicks +=1
 
+```
+
+
+### Width and Height 
+You can define size using `layout_width` and `layout_height`. Can be either an integer string `200` (in dp), `wrap_content`, or `match_parent`.
+
+```python
+from enamlnative.widgets.api import *
+
+enamldef ContentView(LinearLayout):
+    View: 
+       background_color = '#00FF00'   
+       layout_height = '200'
+       layout_width = 'match_parent'
+    View: 
+       background_color = '#FFFF00'   
+       layout_height = '400'
+       layout_width = 'match_parent'
+    View: 
+       background_color = '#0000FF'   
+       layout_height = '100'
+       layout_width = 'match_parent'
 ```
