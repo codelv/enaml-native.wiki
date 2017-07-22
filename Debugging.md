@@ -4,7 +4,7 @@ Currently there is no `live` debugger where you can breakpoint and step through 
 ## Development server
 With the development server you can save changes to your source code and it will reload it on the fly. You can use this to print out whatever you need to see. To enable this:
 
-1. set `app.dev="<dev server ip>"
+1. set `app.dev="<dev server ip>"`
 2. set `app.reload_view` to a function reloads your modules and sets the `app.view`
 3. finally start the dev server by running  `./enaml-native start` in your project folder.
 
