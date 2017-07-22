@@ -10,7 +10,7 @@ enamldef ContentView(LinearLayout):
 ```
 
 
-## Text Input 
+### Text Input 
 
 ```python
 from enamlnative.widgets.api import *
@@ -24,7 +24,7 @@ enamldef ContentView(LinearLayout):
 ```
 
 
-## Toggle Switch 
+### Toggle Switch 
 You can handle Switch, CheckBox, and ToggleButton checked changes with the `checked` attribute.
 
 ```python
@@ -40,7 +40,7 @@ enamldef ContentView(LinearLayout):
 
 
 
-## Button 
+### Button 
 You can handle button clicks with the `clicked` event.
 
 ```python
@@ -52,5 +52,23 @@ enamldef ContentView(LinearLayout):
        clicked :: self.clicks +=1
     TextView: txt:
        text << "Clicked: {}".format(btn.clicks)
+
+```
+
+
+
+
+### Clickable 
+Any `View` can be made clickable by setting `clickable=True` and using the `clicked` event.
+
+```python
+from enamlnative.widgets.api import *
+
+enamldef ContentView(LinearLayout):
+    TextView: txt:
+       attr clicks = 0
+       text << "Click me: {}".format(self.clicks)
+       clickable = True
+       clicked :: self.clicks +=1
 
 ```
