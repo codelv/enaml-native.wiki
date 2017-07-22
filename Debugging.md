@@ -2,7 +2,30 @@
 Currently there is no `live` debugger where you can breakpoint and step through code like in react-native. There are a few helpful things you can do to make life easier though.
 
 ## Development server
-With the development server you can save changes to your source code and it will reload it on the fly. You can use this to print out whatever you need to see. To enable this, set `app.dev="<dev server ip>", set `app.reload_view` to a function reloads your modules and sets the `app.view` and finally start the dev server by running  `./enaml-native start` in your project folder.
+With the development server you can save changes to your source code and it will reload it on the fly. You can use this to print out whatever you need to see. To enable this:
+
+1. set `app.dev="<dev server ip>"
+2. set `app.reload_view` to a function reloads your modules and sets the `app.view`
+3. finally start the dev server by running  `./enaml-native start` in your project folder.
+
+You will see:
+
+```
+$ ./enaml-native start
+Entering into src
+Watching /home/jrm/Workspace/Apps/TestBible/src
+Tornado Dev server started on 8888
+Client connected!
+
+```
+
+and in the device log
+
+```
+07-22 12:22:39.542 /app I/pybridge: Dev server connecting ws://192.168.34.103:8888/dev...
+07-22 12:22:39.687 /app I/pybridge: Dev server connected
+
+```
 
 ## Debugging the bridge 
 One of the great things about using the bridge is being able to get a complete trace of everything that was happening.  To enable this set `app.debug = True` and rebuild the app. It will generate a nice trace of all bridge methods and callbacks. 
