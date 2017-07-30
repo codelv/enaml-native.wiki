@@ -1,0 +1,39 @@
+> Note: This has not yet been implemented and is simply a declaration or spec of how I intended to make it.
+
+I'm not an expert in iOS or Obj-C development. This is based on the little information I know. It is designed to look and be used more like Swift than Obj-C. 
+
+Please see the [Bridge (Android)](https://github.com/frmdstryr/enaml-native/wiki/Bridge--(Android)) page for a description on what the Bridge does and why it's needed. 
+
+### Usage
+In python, define a subclass of `ObjcBridgeObject` and declare the ObjcMethods, ObjcProperties, and ObjcCallbacks you need.
+
+__Example 1 - Defining Obj-C objects using the bridge__
+```python
+
+class UIButton(ObjcBridgeObject):
+    __objcclass__ = set_default('UIKit/UIButton')
+    __signature__ = set_default(dict(buttonWithType='UIKit/UIButtonType))
+    setTitle = ObjcMethod('NSString', forState='UIKit/UIControlState')
+    addTarget = ObjcMethod('NSObject', action='@selector')
+    frame = ObjcProperty('TODO:...')
+    onClick = ObjcCallback()
+
+
+```
+
+Bridge objects are used to define how the bridge should pack and unpack the values over the bridge. Methods are defined like they are in Obj-C just instead of parameters adding to the method name `setTitle_forName` we're using the keyword arguments to do this behind the scenes.  
+
+__Example 2 - Using Obj-C bridge objects __
+```python
+
+button = UIButton(UIKit.UIButtonTypeRoundedRect)
+button.setTitle("Click me", forState=UIKit.ControlStateNormal)
+button.frame = CGRectMake(15, 50, 300, 500)
+#...
+
+```
+There's a few things to note here. 
+
+First, it does not use the Obj-C like syntax that many other python/obj-c implementations do (pyobjc, pyobjus). It's more like Swift and it's more pythonic. 
+
+More to come (lets see if I can implement what's above first)!
