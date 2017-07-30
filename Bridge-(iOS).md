@@ -1,8 +1,11 @@
-> Note: This has not yet been implemented and is simply a declaration or spec of how I intended to make it.
+> Note: This has not yet been implemented and is simply a declaration or spec of how I intend to make it.
 
 I'm not an expert in iOS or Obj-C development. This is based on the little information I know. It is designed to look and be used more like Swift than Obj-C. 
 
 Please see the [Bridge (Android)](https://github.com/frmdstryr/enaml-native/wiki/Bridge--(Android)) page for a description on what the Bridge does and why it's needed. 
+
+The iOS bridge implementation uses the CPython API for invoking python from Obj-C (ie callbacks) and uses ffi for invoking the required bridge methods.
+
 
 ### Usage
 In python, define a subclass of `ObjcBridgeObject` and declare the ObjcMethods, ObjcProperties, and ObjcCallbacks you need.
