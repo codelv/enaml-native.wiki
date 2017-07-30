@@ -12,9 +12,9 @@ __Example 1 - Defining Obj-C objects using the bridge__
 ```python
 
 class UIButton(ObjcBridgeObject):
-    __objcclass__ = set_default('UIKit/UIButton')
-    __signature__ = set_default(dict(buttonWithType='UIKit/UIButtonType))
-    setTitle = ObjcMethod('NSString', forState='UIKit/UIControlState')
+    __objcclass__ = set_default('UIButton')
+    __signature__ = set_default(dict(buttonWithType='UIButtonType))
+    setTitle = ObjcMethod('NSString', forState='UIControlState')
     addTarget = ObjcMethod('NSObject', action='@selector')
     frame = ObjcProperty('TODO:...')
     onClick = ObjcCallback()
