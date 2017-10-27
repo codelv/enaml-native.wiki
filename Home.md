@@ -1,3 +1,7 @@
+
+# THESE DOCS ARE OUTDATED AND DEPRECIATED
+Use the [project site](https://www.codelv.com/projects/enaml-native/) instead. 
+
 # Enaml-Native
 
 Documentation for enaml-native. Use the menu on the right. 
