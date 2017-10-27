@@ -1,6 +1,6 @@
 
 # THESE DOCS ARE OUTDATED AND DEPRECIATED
-Use the [project site](https://www.codelv.com/projects/enaml-native/) instead. 
+Use the new [project site](https://www.codelv.com/projects/enaml-native/) instead. 
 
 # Enaml-Native
 
